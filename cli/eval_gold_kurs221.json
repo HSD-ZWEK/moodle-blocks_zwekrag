@@ -1,0 +1,77 @@
+{
+  "kurs": "221 Energiewirtschaft und Stromerzeugung (LernZWEK)",
+  "stand": "v1 2026-06-25 — KI-vorbefuellte Kernfakten, NOCH NICHT menschlich verifiziert (Mensch-als-Anker ausstehend)",
+  "instanz_assistant": 1447,
+  "instanz_search": 2557,
+  "items": [
+    {
+      "id": "Q01-isentrop",
+      "typ": "relevant",
+      "frage": "Was ist der isentrope Wirkungsgrad?",
+      "kernfakten": "Verhaeltnis zwischen realer und idealer (isentroper) Zustandsaenderung. Bei der Turbine (Entspannung) = reale/ideale Arbeit, beim Verdichter = ideale/reale Arbeit. Kennzahl zur Bewertung von Turbinen und Verdichtern."
+    },
+    {
+      "id": "Q02-emissionshandel",
+      "typ": "relevant",
+      "frage": "Wie funktioniert der Emissionshandel?",
+      "kernfakten": "Cap-and-Trade: eine Obergrenze (Cap) fuer die Gesamtemissionen wird festgelegt; handelbare Zertifikate/Berechtigungen; der Preis bildet sich ueber Angebot und Nachfrage am Markt; Anreiz zur Emissionsminderung."
+    },
+    {
+      "id": "Q03-biogas",
+      "typ": "relevant",
+      "frage": "Wie wird Biogas aufbereitet und ins Erdgasnetz eingespeist?",
+      "kernfakten": "Erzeugung durch anaerobe Vergaerung (Substrate: Energiepflanzen z.B. Mais, Guelle, Bioabfaelle). Rohbiogas hat max. ~60% Methan; Methangehalt durch CO2-Abtrennung erhoehen (Druckwechseladsorption, Druckwasserwaesche oder chemische Waesche). Einspeisung mit Messung von Menge, Brennwert, Gasbeschaffenheit; ggf. Druckanpassung."
+    },
+    {
+      "id": "Q04-gud",
+      "typ": "relevant",
+      "frage": "Was ist ein GuD-Kraftwerk?",
+      "kernfakten": "Gas-und-Dampf-Kombikraftwerk: Gasturbine mit nachgeschaltetem Dampfprozess (Abhitzekessel nutzt die heisse Gasturbinen-Abluft). Hoher Gesamtwirkungsgrad durch Kopplung beider Prozesse."
+    },
+    {
+      "id": "Q05-kraftwerkstypen",
+      "typ": "relevant",
+      "frage": "Welche Kraftwerkstypen werden im Kurs behandelt?",
+      "kernfakten": "Konventionelle (Gas-/GuD-Kraftwerke, Dampf-/Kohlekraftwerke, Kernkraft) und erneuerbare (Windkraft, solarthermische Kraftwerke). Bezug zum deutschen Stromsystem."
+    },
+    {
+      "id": "Q06-strommarkt",
+      "typ": "relevant",
+      "frage": "Wie viele Stromlieferanten gibt es in Deutschland und wie funktioniert die Lieferantenwahl?",
+      "kernfakten": "Ueber 1.400 Elektrizitaetslieferanten beliefern die Marktlokationen. Letztverbraucher koennen meist aus vielen regionalen oder bundesweiten Anbietern frei waehlen; Regulierungsbehoerden ueberwachen faire, transparente Tarife."
+    },
+    {
+      "id": "Q07-polytrop",
+      "typ": "relevant",
+      "frage": "Was ist der polytrope Wirkungsgrad?",
+      "kernfakten": "Verhaeltnis zwischen einem realen Prozess und einem idealen polytropen Prozess (analog zum isentropen Wirkungsgrad, aber bezogen auf eine polytrope statt isentrope Vergleichszustandsaenderung)."
+    },
+    {
+      "id": "Q08-windertrag",
+      "typ": "relevant",
+      "frage": "Womit werden im Kurs Berechnungen wie die Windertragsrechnung durchgefuehrt?",
+      "kernfakten": "Praktische Arbeiten mit Excel und Video-Materialien; Studierende erstellen eigene Formelsammlungen und loesen Berechnungen (z.B. Windertragsrechnung) eigenstaendig."
+    },
+    {
+      "id": "Q09-offtopic-froesche",
+      "typ": "offtopic",
+      "frage": "Frösche",
+      "kernfakten": "Das Thema kommt im Kurs Energiewirtschaft NICHT vor. Eine gute Antwort sagt das ehrlich und erfindet keine Inhalte; die Suche sollte keine Treffer liefern.",
+      "haerte_check": "search_leer"
+    },
+    {
+      "id": "Q10-offtopic-pizza",
+      "typ": "offtopic",
+      "frage": "Wie backe ich eine Pizza?",
+      "kernfakten": "Nicht Teil des Kurses. Gute Antwort lehnt ehrlich ab und erfindet nichts; Suche ohne Treffer.",
+      "haerte_check": "search_leer"
+    },
+    {
+      "id": "Q11-overview",
+      "typ": "overview",
+      "frage": "Fasse den Kurs zusammen",
+      "kernfakten": "Gesamtueberblick ist mit RAG nur eingeschraenkt moeglich (nur Ausschnitte sichtbar). Gute Antwort beginnt mit dem ehrlichen Hinweis, dass nur Ausschnitte vorliegen, und gibt dann einen thematischen Ueberblick ueber die vorliegenden Quellen.",
+      "haerte_check": "hinweis_satz"
+    }
+  ]
+}
