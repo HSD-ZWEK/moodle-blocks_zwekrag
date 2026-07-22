@@ -14,10 +14,13 @@
  * dimension scores plus hard checks (relevance gate, overview disclaimer).
  * Concept transferred from the KIViAzubi OCR/VLM jury pipeline (Kurs 210).
  *
+ * Das Gold-Set ist kurs- und einsatzspezifisch und gehoert daher nicht zum
+ * Plugin-Code; --gold ist Pflicht und muss auf eine eigene JSON-Datei zeigen.
+ *
  * Usage (as the web user, from the Moodle root):
- *   php blocks/zwekrag/cli/eval_rag.php
- *   php blocks/zwekrag/cli/eval_rag.php --runs=3 --gold=/pfad/zu/gold.json
- *   php blocks/zwekrag/cli/eval_rag.php --quick     (1 judge run, schnell)
+ *   php blocks/zwekrag/cli/eval_rag.php --gold=/pfad/zu/gold.json
+ *   php blocks/zwekrag/cli/eval_rag.php --gold=/pfad/zu/gold.json --runs=3
+ *   php blocks/zwekrag/cli/eval_rag.php --gold=/pfad/zu/gold.json --quick   (1 judge run, schnell)
  *
  * @package    block_zwekrag
  * @copyright  2026 HSD
@@ -31,13 +34,15 @@ require_once($CFG->libdir . '/filelib.php');
 require_once($CFG->dirroot . '/blocks/zwekrag/classes/external.php');
 
 [$options, $unrecognised] = cli_get_params(
-    ['help' => false, 'runs' => 3, 'quick' => false, 'gold' => __DIR__ . '/eval_gold_kurs221.json',
+    ['help' => false, 'runs' => 3, 'quick' => false, 'gold' => '',
      'judge-model' => 'ZWEK-OpenAI'],
     ['h' => 'help']
 );
 if ($options['help']) {
     cli_writeln("RAG-Eval-Harness (LLM-as-jury) fuer den zwekrag-Block.\n");
-    cli_writeln("  --gold=PFAD     Gold-Set JSON (Default: eval_gold_kurs221.json neben diesem Script).");
+    cli_writeln("  --gold=PFAD     Gold-Set JSON (erforderlich): JSON mit den erwarteten");
+    cli_writeln("                  Frage/Antwort-Paaren. Kurs- und einsatzspezifisch, daher");
+    cli_writeln("                  nicht im Plugin enthalten.");
     cli_writeln("  --runs=N        Unabhaengige Judge-Laeufe pro Frage (Default 3).");
     cli_writeln("  --quick         Kurzlauf mit 1 Judge-Lauf.");
     cli_writeln("  --judge-model=M Judge-Modell (Default ZWEK-OpenAI).");
@@ -45,10 +50,17 @@ if ($options['help']) {
 }
 
 $runs = $options['quick'] ? 1 : max(1, (int)$options['runs']);
-if (!is_readable($options['gold'])) {
-    cli_error('Gold-Set nicht lesbar: ' . $options['gold']);
+$goldpath = is_string($options['gold']) ? trim($options['gold']) : '';
+if ($goldpath === '') {
+    cli_error("Bitte Gold-Set angeben: --gold=/pfad/zum/gold-set.json\n"
+            . "  Erwartet wird eine JSON-Datei mit den erwarteten Frage/Antwort-Paaren\n"
+            . "  (Schluessel 'items'). Das Gold-Set ist kurs- und einsatzspezifisch und\n"
+            . "  daher nicht Teil des Plugins. Details: --help");
 }
-$gold = json_decode(file_get_contents($options['gold']), true);
+if (!is_readable($goldpath)) {
+    cli_error('Gold-Set nicht lesbar: ' . $goldpath);
+}
+$gold = json_decode(file_get_contents($goldpath), true);
 if (!is_array($gold) || empty($gold['items'])) {
     cli_error('Gold-Set ungueltig oder leer.');
 }
