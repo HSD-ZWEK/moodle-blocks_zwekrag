@@ -1,0 +1,8 @@
+# Lokale Werkzeug-/Editor-Konfiguration, nicht Teil des Plugins
+.claude/
+
+# Caches, Logs, Build-Artefakte
+*.log
+*.cache
+node_modules/
+.DS_Store
